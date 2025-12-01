@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kavivignesh A K — Portfolio</title>
+<style>
+  /* ----------------- Base & Reset ----------------- */
+  :root{
+    --bg-0:#00101a;
+    --bg-1:#001f33;
+    --glass: rgba(255,255,255,0.04);
+    --accent:#03dffc;
+    --accent-2:#6ad1ff;
+    --neon:#6ad1ff;
+    --muted:#9fb6c9;
+    --card:#021826;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(3,223,252,0.06), transparent 8%),
+      radial-gradient(1000px 500px at 90% 90%, rgba(106,209,255,0.04), transparent 10%),
+      linear-gradient(180deg,var(--bg-0),var(--bg-1) 60%);
+    color:#e7f6fb;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+    padding-bottom:80px;
+  }
+
+  /* ---------- Floating decorative blobs ---------- */
+  .float-blob{
+    position:fixed;filter:blur(40px);opacity:0.16;z-index:0;
+    pointer-events:none;mix-blend-mode:screen;
+  }
+  .b1{width:520px;height:520px;left:-120px;top:-60px;background:linear-gradient(45deg,var(--accent),#7b6bff);border-radius:50%;}
+  .b2{width:420px;height:420px;right:-140px;bottom:-80px;background:linear-gradient(180deg,#00293f,var(--accent-2));border-radius:50%;}
+
+  /* ---------- Container & layout ---------- */
+  .site {
+    position:relative;
+    z-index:10;
+    max-width:1200px;
+    margin:0 auto;
+    padding:28px 28px 60px;
+  }
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:12px 8px;border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 30px rgba(2,8,23,0.6);
+    position:sticky;top:14px;z-index:100;
+  }
+
+  .brand {
+    display:flex;align-items:center;gap:12px;
+  }
+  .avatar {
+    width:56px;height:56px;border-radius:12px;
+    display:grid;place-items:center;font-weight:700;color:#001a21;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 6px 18px rgba(3,223,252,0.12), inset 0 -6px 18px rgba(0,0,0,0.12);
+    font-size:20px;
+  }
+  .brand h1{font-size:18px;letter-spacing:0.6px}
+  .brand p{color:var(--muted);font-size:12px;margin-top:2px}
+
+  nav.header-nav{display:flex;gap:18px;align-items:center}
+  nav.header-nav a{
+    color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;
+    transition:all .22s;
+    border:1px solid transparent;
+  }
+  nav.header-nav a:hover{
+    color:var(--accent);
+    box-shadow:0 6px 20px rgba(0,0,0,0.6), 0 0 22px rgba(3,223,252,0.06) inset;
+    transform:translateY(-2px);
+    border-color:rgba(3,223,252,0.08);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px;
+    padding:36px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px);
+    box-shadow:0 30px 80px rgba(0,10,20,0.5);
+  }
+
+  .hero-left h2{font-size:36px;line-height:1.05;margin-bottom:10px}
+  .hi {
+    display:inline-block;margin-bottom:8px;padding:6px 10px;border-radius:999px;background:rgba(3,223,252,0.06);
+    color:var(--accent);font-weight:700;font-size:13px;border:1px solid rgba(3,223,252,0.06);
+  }
+  .hero-desc{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:760px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .btn{
+    background:transparent;color:var(--accent);padding:12px 16px;border-radius:10px;border:1px solid rgba(3,223,252,0.14);
+    font-weight:700;text-decoration:none;display:inline-flex;gap:10px;align-items:center;
+    box-shadow:0 8px 30px rgba(3,223,252,0.06);
+    transition:all .25s;
+  }
+  .btn.primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#00131a;border:none;
+    box-shadow:0 10px 40px rgba(3,223,252,0.16);
+  }
+  .btn:hover{transform:translateY(-6px)}
+  .stat-grid{display:flex;gap:14px;margin-top:18px}
+
+  .stat {
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.02);padding:12px 14px;border-radius:10px;min-width:120px;
+    text-align:center;
+  }
+  .stat b{display:block;font-size:18px;color:var(--accent);margin-bottom:6px}
+
+  /* hero-right card */
+  .card {
+    border-radius:14px;padding:22px;background:linear-gradient(180deg,#001a24, #00141b);
+    border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);
+  }
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .skill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+  /* ---------- Sections styling ---------- */
+  section.main-section{margin-top:30px;padding:26px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));border:1px solid rgba(255,255,255,0.02)}
+  .section-title {display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .section-title h2{font-size:20px}
+  .section-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+  .about p{color:var(--muted);line-height:1.55}
+  .about-cards{display:grid;gap:12px;margin-top:12px}
+  .about-card{padding:12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+  .about-card h4{color:var(--accent);margin-bottom:6px}
+
+  /* SKILLS & STACK */
+  .stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stack-card{padding:14px;border-radius:10px;background:linear-gradient(180deg,#021a26,#00121a);border:1px solid rgba(255,255,255,0.02)}
+  .stack-card h4{color:var(--accent);margin-bottom:10px}
+  .stack-list{display:flex;flex-wrap:wrap;gap:8px}
+  .stack-item{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+  .project {
+    border-radius:12px;padding:16px;background:linear-gradient(180deg,#001a24,#00121a);border:1px solid rgba(255,255,255,0.02);
+    transition:transform .28s, box-shadow .28s;position:relative;overflow:hidden;
+  }
+  .project:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(3,223,252,0.06)}
+  .project h3{color:var(--accent);margin-bottom:8px}
+  .project p{color:var(--muted);font-size:14px;margin-bottom:10px}
+  .project .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+  .proj-actions{display:flex;gap:10px;align-items:center}
+  .link-btn{padding:9px 12px;border-radius:10px;background:transparent;border:1px solid rgba(3,223,252,0.08);color:var(--accent);font-weight:700;text-decoration:none}
+  .link-btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#00131a;border:none}
+
+  /* Modal */
+  .modal{
+    position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.75));z-index:200;
+  }
+  .modal.show{display:grid}
+  .modal-card{width:min(880px,92%);background:linear-gradient(180deg,#001a24,#01131a);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 80px rgba(0,0,0,0.7)}
+  .modal-card h3{color:var(--accent);margin-bottom:8px}
+  .modal-row{display:flex;gap:18px;align-items:flex-start}
+  .modal-left{flex:1}
+  .modal-right{width:240px}
+  .close-x{background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+  .contact-card{padding:16px;border-radius:10px;background:linear-gradient(180deg,#001a24,#00121a);border:1px solid rgba(255,255,255,0.02)}
+  form .field{display:flex;flex-direction:column;margin-bottom:12px}
+  input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:var(--muted)}
+  textarea{min-height:120px}
+
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .hero{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .stack-grid{grid-template-columns:1fr 1fr}
+    .projects-grid{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    header{flex-direction:column;gap:10px;padding:12px}
+    nav.header-nav{display:flex;flex-wrap:wrap;justify-content:center}
+    .projects-grid{grid-template-columns:1fr}
+    .card, .hero {padding:16px}
+    .avatar{width:48px;height:48px}
+    .hero-left h2{font-size:24px}
+  }
+  /* small animation */
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+  <!-- decorative blobs -->
+  <div class="float-blob b1"></div>
+  <div class="float-blob b2"></div>
+
+  <div class="site">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="avatar">KV</div>
+        <div>
+          <h1>Kavivignesh A K</h1>
+          <p>AI & Data Science • Full-Stack Developer</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left reveal">
+        <div class="hi">TECH HOLOGRAM BLUE</div>
+        <h2>Hi — I'm <span style="color:var(--accent)">Kavivignesh</span>,<br/>building intelligent systems & scalable apps.</h2>
+        <p class="hero-desc">
+          I'm a B.Tech student (Artificial Intelligence & Data Science) at Sri Eshwar College (IITM BS collaboration).
+          I design and build ML-powered products, full-stack backends, and IoT solutions that solve real problems.
+          Focus: Computer Vision, ML pipelines, backend systems, and product-ready prototypes.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">Featured Projects</a>
+          <a class="btn" href="#" id="resumeBtn">Download Resume</a>
+          <a class="btn" href="mailto:kavivignesh.ak2024aids@sece.ac.in">Email Me</a>
+        </div>
+
+        <div class="stat-grid" aria-hidden="true">
+          <div class="stat"><b>4+</b> Projects</div>
+          <div class="stat"><b>DSA</b> Competitive</div>
+          <div class="stat"><b>IITM-BS</b> Collaborator</div>
+        </div>
+      </div>
+
+      <aside class="card reveal">
+        <h3>Profile</h3>
+        <p>Full-stack + ML focused — building deployable prototypes and production-ready backends.</p>
+        <div class="skill-row" style="margin-bottom:12px">
+          <div class="pill">Python</div><div class="pill">TensorFlow</div><div class="pill">Flask</div>
+        </div>
+
+        <h3 style="margin-top:10px">Quick Links</h3>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="pill" href="https://github.com/your-github" target="_blank">GitHub</a>
+          <a class="pill" href="https://linkedin.com/in/your-linkedin" target="_blank">LinkedIn</a>
+        </div>
+
+        <h3 style="margin-top:14px">Contact</h3>
+        <p style="color:var(--muted);font-size:13px">kavivignesh.ak2024aids@sece.ac.in</p>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="main-section reveal">
+      <div class="section-title"><h2>About Me</h2></div>
+      <p class="section-sub">A deeper look — experience, focus areas, and what I build.</p>
+
+      <div class="about-grid">
+        <div class="about">
+          <p>
+            I'm <strong>Kavivignesh A K</strong>, a motivated AI & Data Science student who turns ideas into working systems.
+            I enjoy taking a product from concept → prototype → deployment. My workflow typically includes data collection/processing,
+            model training & optimization, building REST APIs for models (Flask/Django), and integrating with frontends or hardware.
+          </p>
+
+          <p style="margin-top:12px">
+            Recent focus areas:
+            <ul style="margin-top:8px;color:var(--muted);line-height:1.6">
+              <li>Computer Vision & Image Classification (food freshness, gesture detection)</li>
+              <li>End-to-end ML pipelines and lightweight model deployment</li>
+              <li>Backend systems: authentication, RBAC, and inventory management</li>
+              <li>IoT + Embedded prototyping for real-world sensing projects</li>
+            </ul>
+          </p>
+
+          <p style="margin-top:12px">
+            I collaborate well in teams, enjoy competitive programming, and contribute to open-source projects where possible.
+            If you want a pragmatic engineer who can iterate quickly and ship features, let’s connect.
+          </p>
+
+          <div class="about-cards">
+            <div class="about-card">
+              <h4>Education</h4>
+              <div>B.Tech — Artificial Intelligence & Data Science</div>
+              <div style="color:var(--muted);font-size:13px">Sri Eshwar College of Engineering (IITM BS program)</div>
+            </div>
+
+            <div class="about-card">
+              <h4>Achievements</h4>
+              <div>Poster contest organizer (college committee)</div>
+              <div style="color:var(--muted);font-size:13px">Multiple project showcases & hackathon entries</div>
+            </div>
+
+            <div class="about-card">
+              <h4>Interests</h4>
+              <div>AI assistants, Edge ML, Computer Vision, APIs, Backend architecture</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Core Focus</h3>
+            <p class="section-sub">From data to product — a short checklist of what I deliver.</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="pill">Data collection & annotation</div>
+              <div class="pill">Model prototyping & optimization</div>
+              <div class="pill">REST API + Web deployment</div>
+              <div class="pill">IoT prototyping & sensors</div>
+            </div>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <div class="card">
+            <h3>Portfolio Snapshot</h3>
+            <p class="section-sub">Tools I use daily</p>
+            <div class="skill-row">
+              <div class="pill">Python</div><div class="pill">TensorFlow</div><div class="pill">OpenCV</div><div class="pill">Flask</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="main-section reveal">
+      <div class="section-title"><h2>Skills & Tech Stack</h2></div>
+      <p class="section-sub">Languages, frameworks, and tools I use to build projects.</p>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h4>Languages</h4>
+          <div class="stack-list">
+            <div class="stack-item">Python</div><div class="stack-item">C++</div><div class="stack-item">Java</div><div class="stack-item">SQL</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h4>AI / Data</h4>
+          <div class="stack-list">
+            <div class="stack-item">NumPy</div><div class="stack-item">Pandas</div><div class="stack-item">TensorFlow</div><div class="stack-item">scikit-learn</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h4>Web & Backend</h4>
+          <div class="stack-list">
+            <div class="stack-item">HTML/CSS/JS</div><div class="stack-item">Flask</div><div class="stack-item">Django</div><div class="stack-item">REST APIs</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h4>Databases</h4>
+          <div class="stack-list">
+            <div class="stack-item">MySQL</div><div class="stack-item">PostgreSQL</div><div class="stack-item">MongoDB</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h4>Tools</h4>
+          <div class="stack-list">
+            <div class="stack-item">Git & GitHub</div><div class="stack-item">VSCode</div><div class="stack-item">Jupyter</div><div class="stack-item">Linux</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h4>Concepts</h4>
+          <div class="stack-list">
+            <div class="stack-item">OOP</div><div class="stack-item">Data Structures</div><div class="stack-item">Algorithms</div><div class="stack-item">RBAC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="main-section reveal">
+      <div class="section-title"><h2>Featured Projects</h2></div>
+      <p class="section-sub">Detailed descriptions, tech stack, and impact for each project.</p>
+
+      <div class="projects-grid">
+        <!-- SnapFit -->
+        <article class="project" data-title="SnapFit — AI Clothing Recommender"
+                 data-desc="SnapFit is an AI-powered apparel recommendation system. Upload a clothing image and the model suggests complementary items from a dataset (tops, bottoms, accessories). The system uses feature extraction and similarity scoring to recommend stylish matches."
+                 data-tech="Python • OpenCV • TensorFlow • Flask • HTML/CSS • MySQL"
+                 data-outcome="Built a prototype that achieved >85% relevance in user tests; designed a Flask API to serve recommendations and a lightweight frontend for demos."
+                 data-github="https://github.com/your-github/snapfit">
+          <h3>SnapFit — AI Clothing Recommender</h3>
+          <p>Image-based outfit suggestion system that recommends matching clothing using visual features and learned styles.</p>
+          <div class="tags">
+            <span class="tag">Computer Vision</span><span class="tag">Image Retrieval</span><span class="tag">Flask</span>
+          </div>
+          <div class="proj-actions">
+            <a class="link-btn" href="#" data-open="SnapFit">View Details</a>
+            <a class="link-btn" href="https://github.com/your-github/snapfit" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Food Freshener -->
+        <article class="project" data-title="Food Freshness Checker"
+                 data-desc="Real-time food freshness classifier using camera input. Trained a lightweight CNN to differentiate fresh vs spoiled fruits and integrated it with a simple dashboard."
+                 data-tech="Python • TensorFlow/Keras • OpenCV • Flask • Raspberry Pi (prototype)"
+                 data-outcome="Reduced manual-check time; prototype can classify with 90%+ accuracy on collected dataset. Built a web dashboard to visualize results and logs."
+                 data-github="https://github.com/your-github/food-freshness">
+          <h3>Food Freshness Checker</h3>
+          <p>AI model to detect spoilage in fruits and notify users via dashboard and logs.</p>
+          <div class="tags">
+            <span class="tag">TensorFlow</span><span class="tag">IoT Prototype</span><span class="tag">Dashboard</span>
+          </div>
+          <div class="proj-actions">
+            <a class="link-btn" href="#" data-open="Food Freshness Checker">View Details</a>
+            <a class="link-btn" href="https://github.com/your-github/food-freshness" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <!-- RBAC Product Management -->
+        <article class="project" data-title="Product Management System (RBAC)"
+                 data-desc="A desktop/back-end application built with Python & SQLite that supports role-based access: Admin, Manager, and User. Features include product CRUD, user management, and reporting."
+                 data-tech="Python • SQLite • Tkinter • RBAC"
+                 data-outcome="Implemented secure role-based workflows; ideal for small retail inventory management and educational demonstration."
+                 data-github="https://github.com/your-github/product-management-rbac">
+          <h3>Product Management System (RBAC)</h3>
+          <p>Role-based inventory and user-management desktop application.</p>
+          <div class="tags">
+            <span class="tag">RBAC</span><span class="tag">SQLite</span><span class="tag">Desktop App</span>
+          </div>
+          <div class="proj-actions">
+            <a class="link-btn" href="#" data-open="Product Management System (RBAC)">View Details</a>
+            <a class="link-btn" href="https://github.com/your-github/product-management-rbac" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <!-- E-Commerce Backend -->
+        <article class="project" data-title="E-Commerce Backend System"
+                 data-desc="A backend-focused project implementing order management, product catalogs, and customer records using normalized SQL schema and server-side logic. Includes transactional handling and sample reporting queries."
+                 data-tech="MySQL • Python • REST API • Authentication"
+                 data-outcome="Designed database schemas and backend endpoints that can be used by a frontend e-commerce UI; includes sample dataset and admin scripts."
+                 data-github="https://github.com/your-github/ecommerce-backend">
+          <h3>E-Commerce Backend System</h3>
+          <p>Database-centric backend with order handling, admin reports, and user authentication.</p>
+          <div class="tags">
+            <span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Backend</span>
+          </div>
+          <div class="proj-actions">
+            <a class="link-btn" href="#" data-open="E-Commerce Backend System">View Details</a>
+            <a class="link-btn" href="https://github.com/your-github/ecommerce-backend" target="_blank">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- modal for project details -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card" role="document">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 id="modalTitle"></h3>
+          <button class="close-x" id="modalClose">✕</button>
+        </div>
+        <div class="modal-row">
+          <div class="modal-left">
+            <p id="modalDesc" style="color:var(--muted);margin-bottom:12px"></p>
+            <p><strong>Tech stack</strong><br/><span id="modalTech" style="color:var(--muted)"></span></p>
+            <p style="margin-top:10px"><strong>Outcome / Impact</strong><br/><span id="modalOutcome" style="color:var(--muted)"></span></p>
+          </div>
+          <div class="modal-right">
+            <div style="padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)">
+              <p style="font-weight:700;color:var(--accent);margin-bottom:8px">Links</p>
+              <div id="modalLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="main-section reveal">
+      <div class="section-title"><h2>Contact & Collaborate</h2></div>
+      <p class="section-sub">Open to internships, project collaborations, and research opportunities.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h4 style="color:var(--accent)">Contact</h4>
+          <p style="color:var(--muted)">Email: <a href="mailto:kavivignesh.ak2024aids@sece.ac.in" style="color:var(--accent)">kavivignesh.ak2024aids@sece.ac.in</a></p>
+          <p style="color:var(--muted)">Location: India</p>
+          <p style="color:var(--muted);margin-top:8px">GitHub: <a href="https://github.com/your-github" target="_blank" style="color:var(--accent)">github.com/your-github</a></p>
+          <p style="color:var(--muted)">LinkedIn: <a href="https://linkedin.com/in/your-linkedin" target="_blank" style="color:var(--accent)">linkedin.com/in/your-linkedin</a></p>
+        </div>
+
+        <div>
+          <form id="contactForm" class="contact-card" onsubmit="event.preventDefault(); alert('Demo: message sent (client-only). Replace with Formspree or backend.)' )">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Your email" required></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your message"></textarea></div>
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+              <button class="btn" type="reset">Reset</button>
+              <button class="btn primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Kavivignesh A K • Built with ♥ for AI & product work</footer>
+  </div>
+
+<script>
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(ent=>{
+      if(ent.isIntersecting) ent.target.classList.add('visible');
+    });
+  }, {threshold:0.08});
+  reveals.forEach(r=>io.observe(r));
+
+  // modal open logic
+  const modal = document.getElementById('projectModal');
+  const titleEl = document.getElementById('modalTitle');
+  const descEl = document.getElementById('modalDesc');
+  const techEl = document.getElementById('modalTech');
+  const outEl = document.getElementById('modalOutcome');
+  const linksEl = document.getElementById('modalLinks');
+
+  document.querySelectorAll('.project .link-btn[data-open]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const art = btn.closest('.project');
+      const title = art.dataset.title;
+      const desc = art.dataset.desc;
+      const tech = art.dataset.tech;
+      const outcome = art.dataset.outcome;
+      const gh = art.dataset.github;
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+      techEl.textContent = tech;
+      outEl.textContent = outcome;
+      linksEl.innerHTML = '';
+
+      // GitHub link
+      const a = document.createElement('a');
+      a.href = gh || '#';
+      a.target = '_blank';
+      a.textContent = 'GitHub Repository';
+      a.className = 'link-btn';
+      linksEl.appendChild(a);
+
+      // Live demo placeholder
+      const b = document.createElement('a');
+      b.href = '#';
+      b.textContent = 'Live Demo (if available)';
+      b.className = 'link-btn';
+      linksEl.appendChild(b);
+
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', ()=>{
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  });
+  modal.addEventListener('click', (e)=>{
+    if(e.target === modal) { modal.classList.remove('show'); modal.setAttribute('aria-hidden','true') }
+  });
+
+  // resume button demo (replace href to link to your resume file)
+  document.getElementById('resumeBtn').addEventListener('click', (e)=>{
+    e.preventDefault();
+    // replace '#' with your resume file url to enable download
+    window.open('#','_blank');
+  });
+</script>
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="EPgGMkAueEOFWn6QP-I0G";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <h2 class="section-title">Achievements</h2>
+
+  <ul class="achievement-list">
+    <li>🏆 Runner-up, Creathon 2025 Innovation Sprint – Department Level</li>
+    <li>🔥 Solved 1000+ problems in Skillrack, 130+ in CodeChef, and 100+ in LeetCode</li>
+    <li>🎯 Finalist – Selfie Hackathon 2025</li>
+    <li>⚡ Final Round – SICPC Competitive Contest</li>
+  </ul>
+</section>
+
+</body>
+</html>
